@@ -50,6 +50,28 @@
   --nav-height: 70px;
 }
 
+/* ==========================================
+   📖 READING MODE
+   ========================================== */
+body.reading-mode {
+  --bg-primary: #fdf6e3;
+  --bg-secondary: #eee8d5;
+  --bg-tertiary: #e0d7c3;
+  --bg-card: rgba(238, 232, 213, 0.7);
+  --bg-card-hover: rgba(224, 215, 195, 0.8);
+  --bg-glass: rgba(253, 246, 227, 0.9);
+  --text-primary: #073642;
+  --text-secondary: #586e75;
+  --text-muted: #839496;
+  --border-subtle: rgba(7, 54, 66, 0.1);
+  --border-gold: rgba(181, 137, 0, 0.4);
+}
+
+body.reading-mode .feature-icon,
+body.reading-mode .card-icon {
+  background: var(--color-gold-dim);
+}
+
 /* ---------- Reset & Base ---------- */
 *, *::before, *::after {
   margin: 0;
@@ -136,6 +158,28 @@ a { color: inherit; text-decoration: none; }
 .nav-brand-icon {
   font-size: 1.8rem;
   animation: gentlePulse 3s ease-in-out infinite;
+}
+
+.logo, .nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-img {
+  height: 45px;
+  width: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-gold);
+}
+
+.logo-text, .nav-brand span:not(.nav-brand-icon) {
+  font-family: var(--font-arabic);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-gold);
 }
 
 .nav-links {
@@ -258,11 +302,16 @@ main {
   position: relative;
 }
 
-.hero-icon {
-  font-size: 5rem;
-  margin-bottom: 1.5rem;
+.hero-logo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 1.5rem auto;
+  border: 3px solid var(--color-gold);
   animation: gentlePulse 3s ease-in-out infinite;
   display: block;
+  box-shadow: var(--shadow-glow);
 }
 
 .hero h1 {
@@ -543,6 +592,100 @@ main {
   margin: 0 6px;
   font-family: var(--font-ui);
   vertical-align: middle;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.verse-number:hover {
+  background: var(--color-gold);
+  color: var(--bg-dark);
+  transform: scale(1.1);
+}
+
+.verse-segment {
+  transition: background 0.4s ease, border-radius 0.4s ease;
+  border-radius: 6px;
+  padding: 2px 0;
+}
+
+.verse-segment.verse-highlighted {
+  background: rgba(212, 168, 71, 0.18);
+  border-radius: 6px;
+  animation: verseGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes verseGlow {
+  0% { background: rgba(212, 168, 71, 0.12); }
+  100% { background: rgba(212, 168, 71, 0.28); }
+}
+
+/* Verse Navigation Bar */
+.verse-nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin-bottom: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  justify-content: center;
+}
+
+.verse-nav-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.verse-nav-input {
+  width: 80px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-body);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-family: var(--font-ui);
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+  -moz-appearance: textfield;
+}
+
+.verse-nav-input::-webkit-inner-spin-button,
+.verse-nav-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.verse-nav-input:focus {
+  border-color: var(--color-gold);
+}
+
+.verse-nav-input::placeholder {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.verse-nav-btn {
+  background: var(--color-gold-dim);
+  border: 1px solid var(--border-gold);
+  color: var(--color-gold);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.verse-nav-btn:hover {
+  background: var(--color-gold);
+  color: var(--bg-dark);
 }
 
 .quran-placeholder {
@@ -599,6 +742,62 @@ main {
   background: linear-gradient(135deg, var(--color-gold), #b8922e);
   color: var(--bg-primary);
   border-color: transparent;
+}
+
+.quran-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+  padding: 0 20px;
+}
+
+/* ==========================================
+   📊 KHATMAH TRACKER
+   ========================================== */
+
+.khatmah-tracker {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.khatmah-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.khatmah-header h3 {
+  margin: 0;
+  color: var(--color-gold);
+}
+
+.khatmah-progress-bar {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-body);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.khatmah-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-dim));
+  width: 0%;
+  transition: width 0.5s ease-in-out;
+}
+
+.khatmah-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
 }
 
 .azkar-list {
@@ -1348,6 +1547,15 @@ main {
     --nav-height: 60px;
   }
 
+  .navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+
+
   .navbar {
     padding: 0 1rem;
   }
@@ -1458,8 +1666,9 @@ main {
     font-size: 1.8rem;
   }
 
-  .hero-icon {
-    font-size: 3.5rem;
+  .hero-logo {
+    width: 100px;
+    height: 100px;
   }
 
   .azkar-tabs {
@@ -1906,5 +2115,319 @@ main {
 }
 
 .events-section {
-  display: none; /* Hide the old separate list since it's now inside the grid */
+  display: none;
+}
+
+/* ==========================================
+   🎵 AUDIO PLAYER
+   ========================================== */
+
+.audio-player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border-top: 2px solid var(--border-gold);
+  padding: 0.7rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
+  z-index: 1000;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.audio-player.active {
+  transform: translateY(0);
+}
+
+.player-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.player-title {
+  color: var(--color-gold);
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+.player-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.player-controls {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.player-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: transform 0.1s;
+}
+
+.player-btn:hover {
+  transform: scale(1.15);
+}
+
+.player-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Seek Row */
+.player-seek-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.player-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  min-width: 36px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-seek-bar-wrapper {
+  flex: 1;
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.player-seek-bar-bg {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 5px;
+  transform: translateY(-50%);
+  background: var(--border-subtle);
+  border-radius: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.player-seek-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-emerald-light));
+  border-radius: 3px;
+  transition: width 0.1s linear;
+}
+
+.player-seek-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Verse Jump */
+.player-verse-jump {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 0.4rem;
+  border-right: 1px solid var(--border-subtle);
+  padding-right: 0.6rem;
+}
+
+.verse-jump-input {
+  width: 62px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-body);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-family: var(--font-ui);
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+  -moz-appearance: textfield;
+}
+
+.verse-jump-input::-webkit-inner-spin-button,
+.verse-jump-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.verse-jump-input:focus {
+  border-color: var(--color-gold);
+}
+
+.verse-jump-input::placeholder {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.verse-jump-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 2px;
+  transition: transform 0.15s;
+}
+
+.verse-jump-btn:hover {
+  transform: scale(1.2);
+}
+
+@media (max-width: 500px) {
+  .audio-player {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .player-title {
+    font-size: 0.9rem;
+  }
+
+  .player-subtitle {
+    font-size: 0.72rem;
+  }
+
+  .player-verse-jump {
+    display: none;
+  }
+}
+
+/* ==========================================
+   🧩 MODALS
+   ========================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-gold);
+  max-width: 90%;
+  width: 400px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 10px;
+}
+
+.close-modal-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.close-modal-btn:hover { color: var(--color-danger); }
+
+/* ==========================================
+   🎬 SPLASH SCREEN
+   ========================================== */
+.splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-dark);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.splash-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash-content {
+  text-align: center;
+  animation: pulseLogo 2s infinite;
+}
+
+@keyframes pulseLogo {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================
+   📖 TAJWEED HIGHLIGHTS
+   ========================================== */
+.tajweed-allah {
+  color: var(--color-gold);
+  font-weight: bold;
+}
+.tajweed-ghunnah {
+  color: var(--color-emerald);
+}
+
+/* ==========================================
+   🕰️ LAZY LOADING
+   ========================================== */
+.lazy-fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.lazy-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
 }

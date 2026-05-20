@@ -2,33 +2,49 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#d4af37">
+  <link rel="manifest" href="./manifest.json">
   <meta name="description" content="موقع نور الإسلام - موقع إسلامي شامل يحتوي على القرآن الكريم، الأحاديث النبوية، الأذكار، مواقيت الصلاة، المسبحة الإلكترونية، أسماء الله الحسنى، اتجاه القبلة والتقويم الهجري">
   <meta name="keywords" content="إسلام، قرآن، أحاديث، أذكار، صلاة، مسبحة، أسماء الله الحسنى، قبلة، تقويم هجري، أدعية">
-  <title>🕌 نور الإسلام - موقع إسلامي شامل</title>
+  <title>نور الإسلام - موقع إسلامي شامل</title>
+  <link rel="icon" href="logo.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ========== NAVIGATION ========== -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-brand">
-      <span class="nav-brand-icon">🕌</span>
-      <span>نور الإسلام</span>
+  <!-- Splash Screen -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-content">
+      <h1 style="font-family: var(--font-arabic); font-size: 3rem; color: var(--color-gold); margin: 0;">نور الإسلام</h1>
+      <p style="color: var(--text-secondary); margin-top: 1rem;">موقع إسلامي شامل</p>
+      <div class="spinner" style="margin: 2rem auto; border-color: var(--color-gold) transparent var(--color-gold) transparent;"></div>
     </div>
-    <div class="nav-links" id="nav-links">
-      <a class="nav-link active" data-section="home" id="nav-home">🏠 الرئيسية</a>
-      <a class="nav-link" data-section="quran" id="nav-quran">📖 القرآن</a>
-      <a class="nav-link" data-section="hadith" id="nav-hadith">📚 الأحاديث</a>
-      <a class="nav-link" data-section="azkar" id="nav-azkar">📿 الأذكار</a>
-      <a class="nav-link" data-section="prayer" id="nav-prayer">🕐 الصلاة</a>
-      <a class="nav-link" data-section="tasbih" id="nav-tasbih">📿 المسبحة</a>
-      <a class="nav-link" data-section="names" id="nav-names">✨ أسماء الله</a>
-      <a class="nav-link" data-section="qibla" id="nav-qibla">🧭 القبلة</a>
-      <a class="nav-link" data-section="calendar" id="nav-calendar">📅 التقويم</a>
+  </div>
+
+  <!-- ========== HEADER ========== -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-container" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+      <div class="logo">
+        <img src="logo.png" alt="نور الإسلام" class="logo-img">
+        <span class="logo-text">نور الإسلام</span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <button id="global-search-btn" class="nav-link" style="background:none;border:none;font-size:1.2rem;cursor:pointer;" title="بحث شامل">🔍</button>
+        <button id="reading-mode-btn" class="nav-link" style="background:none;border:none;font-size:1.2rem;cursor:pointer;" title="وضع القراءة المريح">🌙</button>
+        <a class="nav-link active" data-section="home" id="nav-home">🏠 الرئيسية</a>
+        <a class="nav-link" data-section="quran" id="nav-quran">📖 القرآن</a>
+        <a class="nav-link" data-section="hadith" id="nav-hadith">📚 الأحاديث</a>
+        <a class="nav-link" data-section="azkar" id="nav-azkar">📿 الأذكار</a>
+        <a class="nav-link" data-section="prayer" id="nav-prayer">🕐 الصلاة</a>
+        <a class="nav-link" data-section="tasbih" id="nav-tasbih">📿 المسبحة</a>
+        <a class="nav-link" data-section="names" id="nav-names">✨ أسماء الله</a>
+        <a class="nav-link" data-section="qibla" id="nav-qibla">🧭 القبلة</a>
+        <a class="nav-link" data-section="calendar" id="nav-calendar">📅 التقويم</a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="فتح القائمة">☰</button>
     </div>
-    <button class="menu-toggle" id="menu-toggle" aria-label="فتح القائمة">☰</button>
-  </nav>
+  </header>
 
   <!-- ========== MAIN CONTENT ========== -->
   <main>
@@ -36,7 +52,7 @@
     <!-- ===== HOME SECTION ===== -->
     <section id="section-home" class="page-section active">
       <div class="hero">
-        <span class="hero-icon">🕌</span>
+        <img src="logo.png" alt="نور الإسلام" class="hero-logo">
         <h1>نور الإسلام</h1>
         <p class="hero-subtitle">موقعك الإسلامي الشامل — القرآن الكريم، الأحاديث النبوية، الأذكار، مواقيت الصلاة وكل ما يحتاجه المسلم في يومه</p>
         <div class="hero-date">
@@ -46,6 +62,17 @@
         </div>
       </div>
       <div class="features-grid stagger-children">
+        <!-- Radio Feature -->
+        <div class="feature-card radio-card">
+          <div class="feature-icon">📻</div>
+          <h3>إذاعة القرآن الكريم</h3>
+          <p>اختر الإذاعة المفضلة واستمع للبث المباشر</p>
+          <select id="radio-select" class="dropdown-select">
+            <option value="">جارٍ تحميل الإذاعات...</option>
+          </select>
+          <button class="action-btn" id="play-radio-btn" style="margin-top: 10px;">تشغيل الإذاعة</button>
+        </div>
+
         <div class="feature-card" data-goto="quran">
           <span class="card-icon">📖</span>
           <h3>القرآن الكريم</h3>
@@ -96,9 +123,33 @@
         <p class="subtitle">اقرأ كتاب الله بخشوع وتدبر</p>
         <div class="decorative-line"></div>
       </div>
+      
+      <!-- Khatmah Tracker -->
+      <div class="khatmah-tracker">
+        <div class="khatmah-header">
+          <h3>ختمة القرآن</h3>
+          <button id="reset-khatmah" class="action-btn" style="background:var(--bg-card); color:var(--text-secondary); border:1px solid var(--border-subtle); padding: 4px 10px;">إعادة ضبط</button>
+        </div>
+        <div class="khatmah-progress-bar">
+          <div class="khatmah-progress-fill" id="khatmah-progress"></div>
+        </div>
+        <div class="khatmah-stats">
+          <span id="khatmah-status">الأجزاء المقروءة: 0 / 30</span>
+          <button id="add-khatmah-part" class="action-btn" style="padding: 4px 12px;">أتممت جزءاً ✅</button>
+        </div>
+        <div id="khatmah-history-container" style="margin-top: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 1rem; display: none;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--color-gold);">سجل الختمات (<span id="total-khatmahs">0</span>)</h4>
+          <ul id="khatmah-history-list" style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
+          </ul>
+        </div>
+      </div>
+
       <div class="quran-container">
         <div class="surah-sidebar">
           <input type="text" class="surah-search" id="surah-search" placeholder="🔍 ابحث عن سورة...">
+          <select id="reciter-select" class="dropdown-select" style="margin-top: 10px;">
+            <option value="">جارٍ تحميل القراء...</option>
+          </select>
           <ul class="surah-list" id="surah-list"></ul>
         </div>
         <div class="quran-reader" id="quran-reader">
@@ -138,6 +189,11 @@
         <p class="subtitle">حصّن يومك بالذكر والدعاء</p>
         <div class="decorative-line"></div>
       </div>
+      <div style="text-align:center; margin-bottom: 1rem;">
+        <button id="reset-azkar-btn" class="action-btn" style="background:var(--bg-card); color:var(--text-secondary); border:1px solid var(--border-subtle); padding: 5px 15px;">
+          🔄 إعادة تعيين عداد الأذكار
+        </button>
+      </div>
       <div class="azkar-tabs-wrapper">
         <div class="azkar-tabs" id="azkar-tabs">
           <button class="azkar-tab active" data-category="morning">🌅 أذكار الصباح</button>
@@ -167,6 +223,11 @@
         <h1>🕐 مواقيت الصلاة</h1>
         <p class="subtitle">لا تفوّت صلاتك أبداً</p>
         <div class="decorative-line"></div>
+      </div>
+      <div class="prayer-controls" style="display:flex; justify-content:center; margin-bottom:1rem;">
+        <button id="toggle-adhan-btn" class="action-btn" style="background:var(--bg-card); color:var(--text-secondary); border:1px solid var(--border-subtle); padding: 5px 15px;">
+          🔕 تفعيل الأذان التلقائي
+        </button>
       </div>
       <div class="prayer-location-bar">
         <div class="location-info">
@@ -286,11 +347,39 @@
         </div>
 
         <div class="events-section">
-          <h2>📌 مناسبات إسلامية مهمة</h2>
+          <h3>📌 المناسبات الإسلامية</h3>
           <div class="events-list" id="events-list"></div>
         </div>
+
       </div>
     </section>
+
+  <!-- Daily Message Modal -->
+  <div class="modal-overlay" id="daily-msg-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="margin:0; color:var(--color-gold);">🌟 إشراقة اليوم</h3>
+        <button class="close-modal-btn" id="close-daily-msg">✖</button>
+      </div>
+      <div class="modal-body" id="daily-msg-text" style="font-size: 1.2rem; line-height: 1.8; text-align: center; margin: 1rem 0;">
+        <!-- Message here -->
+      </div>
+    </div>
+  <!-- Global Search Modal -->
+  <div class="modal-overlay" id="search-modal">
+    <div class="modal-content" style="max-width: 600px; width: 95%;">
+      <div class="modal-header">
+        <h3 style="margin:0; color:var(--color-gold);">🔍 بحث شامل</h3>
+        <button class="close-modal-btn" id="close-search-btn">✖</button>
+      </div>
+      <div class="modal-body" style="margin-top: 1rem;">
+        <input type="text" id="global-search-input" placeholder="ابحث في القرآن، الأحاديث، الأذكار، وأسماء الله..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-body); color: var(--text-primary); font-family: var(--font-ui); font-size: 1rem; outline: none; margin-bottom: 1rem;">
+        <div id="search-results-container" style="max-height: 60vh; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; padding-right: 5px;">
+          <div style="text-align:center; color:var(--text-muted); padding: 2rem;">اكتب للبحث...</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   </main>
 
@@ -299,6 +388,36 @@
     <p class="footer-dua">اللهم اجعل هذا العمل خالصاً لوجهك الكريم</p>
     <p>🕌 نور الإسلام — موقع إسلامي شامل</p>
   </footer>
+
+  <!-- Global Audio Player (Sticky Bottom) -->
+  <div class="audio-player" id="global-audio-player">
+    <div class="player-top-row">
+      <div class="player-info">
+        <div class="player-title" id="player-title">نور الإسلام للصوتيات</div>
+        <div class="player-subtitle" id="player-subtitle">القرآن الكريم والإذاعات</div>
+      </div>
+      <div class="player-controls">
+        <button class="player-btn" id="player-play-btn" aria-label="تشغيل/إيقاف">▶️</button>
+        <button class="player-btn" id="player-stop-btn" aria-label="إيقاف">⏹️</button>
+        <button class="player-btn" id="player-close-btn" aria-label="إغلاق">❌</button>
+      </div>
+    </div>
+    <div class="player-seek-row">
+      <span class="player-time" id="player-current-time">0:00</span>
+      <div class="player-seek-bar-wrapper" id="player-seek-wrapper">
+        <div class="player-seek-bar-bg">
+          <div class="player-seek-bar-fill" id="player-seek-fill"></div>
+        </div>
+        <input type="range" class="player-seek-input" id="player-seek-input" min="0" max="100" value="0" step="0.1">
+      </div>
+      <span class="player-time" id="player-total-time">0:00</span>
+      <div class="player-verse-jump" id="player-verse-jump">
+        <input type="number" id="verse-jump-input" class="verse-jump-input" placeholder="رقم الآية" min="1">
+        <button class="verse-jump-btn" id="verse-jump-btn" title="الانتقال للآية">📖</button>
+      </div>
+    </div>
+    <audio id="main-audio" style="display:none;"></audio>
+  </div>
 
   <script src="app.js"></script>
 </body>

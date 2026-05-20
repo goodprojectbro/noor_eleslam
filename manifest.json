@@ -1,0 +1,16 @@
+{
+  "name": "نور الإسلام",
+  "short_name": "نور الإسلام",
+  "description": "موقع إسلامي شامل للقرآن الكريم، الأذكار، والأحاديث",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3592/3592960.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
