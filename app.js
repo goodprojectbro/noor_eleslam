@@ -585,6 +585,32 @@ const PRAYER_NAMES = {
 // ==========================================
 
 let currentSection = 'home';
+let userLocation = null;
+let isLocationRequested = false;
+
+function requestUserLocation() {
+  if (isLocationRequested) return;
+  isLocationRequested = true;
+  
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { 
+        userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude }; 
+        if (currentSection === 'prayer') loadPrayerTimes(); 
+        if (currentSection === 'qibla') loadQibla(); 
+      },
+      () => { 
+        userLocation = { lat: 21.4225, lng: 39.8262 }; 
+        if (currentSection === 'prayer') loadPrayerTimes(); 
+        if (currentSection === 'qibla') loadQibla(); 
+      }
+    );
+  } else {
+    userLocation = { lat: 21.4225, lng: 39.8262 };
+    if (currentSection === 'prayer') loadPrayerTimes();
+    if (currentSection === 'qibla') loadQibla();
+  }
+}
 
 function initNavigation() {
   document.querySelectorAll('.nav-link').forEach(link => {
@@ -803,12 +829,12 @@ let prayerTimesData = null;
 let prayerCountdownInterval = null;
 
 function loadPrayerTimes() {
-  if (navigator.geolocation) {
-    navigator.geolocation.getCurrentPosition(
-      (pos) => fetchPrayerTimes(pos.coords.latitude, pos.coords.longitude),
-      () => fetchPrayerTimes(21.4225, 39.8262)
-    );
-  } else { fetchPrayerTimes(21.4225, 39.8262); }
+  if (prayerTimesData) {
+    renderPrayerCards();
+    return;
+  }
+  if (!userLocation) return;
+  fetchPrayerTimes(userLocation.lat, userLocation.lng);
 }
 
 async function fetchPrayerTimes(lat, lng) {
@@ -953,18 +979,14 @@ function loadQibla() {
   const statusEl = document.getElementById('qibla-status');
   const degreeEl = document.getElementById('qibla-degree');
   const needleEl = document.getElementById('qibla-needle');
-  if (navigator.geolocation) {
-    statusEl.textContent = 'جارٍ تحديد الموقع...';
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const q = calculateQibla(pos.coords.latitude, pos.coords.longitude);
-        degreeEl.textContent = `${q.toFixed(1)}°`;
-        needleEl.style.transform = `translateX(-50%) rotate(${q}deg)`;
-        statusEl.textContent = '✅ تم تحديد اتجاه القبلة بنجاح';
-      },
-      () => { statusEl.textContent = '⚠️ لم يتم السماح بتحديد الموقع'; degreeEl.textContent = '--°'; }
-    );
-  } else { statusEl.textContent = '⚠️ المتصفح لا يدعم تحديد الموقع'; }
+  if (userLocation) {
+    const q = calculateQibla(userLocation.lat, userLocation.lng);
+    degreeEl.textContent = `${q.toFixed(1)}°`;
+    needleEl.style.transform = `translateX(-50%) rotate(${q}deg)`;
+    statusEl.textContent = '✅ تم تحديد اتجاه القبلة';
+  } else { 
+    statusEl.textContent = 'جارٍ تحديد الموقع...'; 
+  }
 }
 
 function calculateQibla(lat, lng) {
@@ -1105,6 +1127,7 @@ function renderEvents() {
 // ==========================================
 
 document.addEventListener('DOMContentLoaded', () => {
+  requestUserLocation();
   initNavigation();
   initQuran();
   initHadith();
