@@ -51,6 +51,29 @@
 }
 
 /* ==========================================
+   ☀️ LIGHT MODE (MORNING)
+   ========================================== */
+body.light-mode {
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #eaedf2;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-hover: rgba(245, 247, 250, 0.95);
+  --bg-glass: rgba(255, 255, 255, 0.85);
+
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+  
+  --border-subtle: rgba(212, 168, 71, 0.3);
+  --border-gold: rgba(212, 168, 71, 0.5);
+  
+  --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 20px rgba(212, 168, 71, 0.15);
+  --shadow-card: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================
    📖 READING MODE
    ========================================== */
 body.reading-mode {
