@@ -997,6 +997,12 @@ function initCalendar() {
     if (currentCalMonth > 12) { currentCalMonth = 1; currentCalYear++; }
     fetchCalendarMonth(currentCalMonth, currentCalYear);
   });
+  
+  document.getElementById('today-btn').addEventListener('click', () => {
+    currentCalMonth = new Date().getMonth() + 1;
+    currentCalYear = new Date().getFullYear();
+    fetchCalendarMonth(currentCalMonth, currentCalYear);
+  });
 }
 
 async function fetchCalendarMonth(month, year) {
