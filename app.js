@@ -593,18 +593,6 @@ document.addEventListener('DOMContentLoaded', () => {
     navigator.serviceWorker.register('./sw.js').catch(e => console.log('SW registration failed:', e));
   }
 
-  // Splash Screen Logic
-  const splash = document.getElementById('splash-screen');
-  if (sessionStorage.getItem('splashShown')) {
-    splash.style.display = 'none';
-  } else {
-    setTimeout(() => {
-      splash.classList.add('hidden');
-      setTimeout(() => splash.style.display = 'none', 500);
-      sessionStorage.setItem('splashShown', 'true');
-    }, 1500);
-  }
-
   initNavigation();
   initTheme();
   initAudio();
@@ -704,19 +692,6 @@ function initNavigation() {
 
   window.addEventListener('scroll', () => {
     document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
-  });
-  
-  // Reading Mode
-  const readingModeBtn = document.getElementById('reading-mode-btn');
-  if (localStorage.getItem('readingMode') === 'true') {
-    document.body.classList.add('reading-mode');
-    readingModeBtn.textContent = '☀️';
-  }
-  readingModeBtn.addEventListener('click', () => {
-    document.body.classList.toggle('reading-mode');
-    const isReading = document.body.classList.contains('reading-mode');
-    localStorage.setItem('readingMode', isReading);
-    readingModeBtn.textContent = isReading ? '☀️' : '🌙';
   });
 
   // Global Search
