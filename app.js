@@ -1043,7 +1043,13 @@ function renderCalendarGrid(days) {
   days.forEach(day => {
     const isToday = day.gregorian.date === currentGDate;
     
-    const hMonthAr = day.hijri.month.ar;
+    // Normalize month name to match our ISLAMIC_EVENTS format
+    let hMonthAr = day.hijri.month.ar;
+    hMonthAr = hMonthAr.replace(/[\u0617-\u061A\u064B-\u0652]/g, ''); // Remove tashkeel
+    hMonthAr = hMonthAr.replace('ذوالحجة', 'ذو الحجة')
+                       .replace('ذوالقعدة', 'ذو القعدة')
+                       .replace('الأوّل', 'الأول');
+                       
     const hDayStrNoZero = `${parseInt(day.hijri.day)} ${hMonthAr}`;
     const event = ISLAMIC_EVENTS.find(e => e.date === hDayStrNoZero || e.date === `${day.hijri.day} ${hMonthAr}`);
     const eventHtml = event ? `<div class="cal-event-badge" title="${event.name}"><span class="event-icon">${event.icon}</span><span class="event-name">${event.name}</span></div>` : '';
