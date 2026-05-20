@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="موقع نور الإسلام - موقع إسلامي شامل يحتوي على القرآن الكريم، الأحاديث النبوية، الأذكار، مواقيت الصلاة، المسبحة الإلكترونية، أسماء الله الحسنى، اتجاه القبلة والتقويم الهجري">
+  <meta name="keywords" content="إسلام، قرآن، أحاديث، أذكار، صلاة، مسبحة، أسماء الله الحسنى، قبلة، تقويم هجري، أدعية">
+  <title>🕌 نور الإسلام - موقع إسلامي شامل</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="nav-brand-icon">🕌</span>
+      <span>نور الإسلام</span>
+    </div>
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link active" data-section="home" id="nav-home">🏠 الرئيسية</a>
+      <a class="nav-link" data-section="quran" id="nav-quran">📖 القرآن</a>
+      <a class="nav-link" data-section="hadith" id="nav-hadith">📚 الأحاديث</a>
+      <a class="nav-link" data-section="azkar" id="nav-azkar">📿 الأذكار</a>
+      <a class="nav-link" data-section="prayer" id="nav-prayer">🕐 الصلاة</a>
+      <a class="nav-link" data-section="tasbih" id="nav-tasbih">📿 المسبحة</a>
+      <a class="nav-link" data-section="names" id="nav-names">✨ أسماء الله</a>
+      <a class="nav-link" data-section="qibla" id="nav-qibla">🧭 القبلة</a>
+      <a class="nav-link" data-section="calendar" id="nav-calendar">📅 التقويم</a>
+    </div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="فتح القائمة">☰</button>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="section-home" class="page-section active">
+      <div class="hero">
+        <span class="hero-icon">🕌</span>
+        <h1>نور الإسلام</h1>
+        <p class="hero-subtitle">موقعك الإسلامي الشامل — القرآن الكريم، الأحاديث النبوية، الأذكار، مواقيت الصلاة وكل ما يحتاجه المسلم في يومه</p>
+        <div class="hero-date">
+          <span class="date-hijri" id="home-hijri-date">...</span>
+          <span class="date-separator"></span>
+          <span id="home-gregorian-date">...</span>
+        </div>
+      </div>
+      <div class="features-grid stagger-children">
+        <div class="feature-card" data-goto="quran">
+          <span class="card-icon">📖</span>
+          <h3>القرآن الكريم</h3>
+          <p>اقرأ القرآن كاملاً بخط عثماني جميل</p>
+        </div>
+        <div class="feature-card" data-goto="hadith">
+          <span class="card-icon">📚</span>
+          <h3>الأحاديث النبوية</h3>
+          <p>أحاديث مصنّفة في مجلدات حسب الموضوع</p>
+        </div>
+        <div class="feature-card" data-goto="azkar">
+          <span class="card-icon">📿</span>
+          <h3>الأذكار والأدعية</h3>
+          <p>أذكار وأدعية شاملة لكل مناسبة</p>
+        </div>
+        <div class="feature-card" data-goto="prayer">
+          <span class="card-icon">🕐</span>
+          <h3>مواقيت الصلاة</h3>
+          <p>مواقيت دقيقة حسب موقعك</p>
+        </div>
+        <div class="feature-card" data-goto="tasbih">
+          <span class="card-icon">🤲</span>
+          <h3>المسبحة الإلكترونية</h3>
+          <p>عدّاد تسبيح تفاعلي</p>
+        </div>
+        <div class="feature-card" data-goto="names">
+          <span class="card-icon">✨</span>
+          <h3>أسماء الله الحسنى</h3>
+          <p>99 اسماً مع المعاني</p>
+        </div>
+        <div class="feature-card" data-goto="qibla">
+          <span class="card-icon">🧭</span>
+          <h3>اتجاه القبلة</h3>
+          <p>حدد اتجاه القبلة بسهولة</p>
+        </div>
+        <div class="feature-card" data-goto="calendar">
+          <span class="card-icon">📅</span>
+          <h3>التقويم الهجري</h3>
+          <p>التاريخ والمناسبات الإسلامية</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== QURAN SECTION ===== -->
+    <section id="section-quran" class="page-section">
+      <div class="section-header">
+        <h1>📖 القرآن الكريم</h1>
+        <p class="subtitle">اقرأ كتاب الله بخشوع وتدبر</p>
+        <div class="decorative-line"></div>
+      </div>
+      <div class="quran-container">
+        <div class="surah-sidebar">
+          <input type="text" class="surah-search" id="surah-search" placeholder="🔍 ابحث عن سورة...">
+          <ul class="surah-list" id="surah-list"></ul>
+        </div>
+        <div class="quran-reader" id="quran-reader">
+          <div class="quran-placeholder">
+            <span class="placeholder-icon">📖</span>
+            <p>اختر سورة من القائمة لبدء القراءة</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HADITH SECTION ===== -->
+    <section id="section-hadith" class="page-section">
+      <div class="section-header">
+        <h1>📚 الأحاديث النبوية الشريفة</h1>
+        <p class="subtitle">من كلام خير البشر صلى الله عليه وسلم</p>
+        <div class="decorative-line"></div>
+      </div>
+      <!-- Folder View -->
+      <div id="hadith-folders-view">
+        <div class="hadith-folders-grid" id="hadith-folders-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      <!-- Content View (hidden by default) -->
+      <div id="hadith-content-view" style="display:none;">
+        <button class="hadith-back-btn" id="hadith-back-btn">→ العودة للمجلدات</button>
+        <div class="hadith-content-header" id="hadith-content-header"></div>
+        <div class="hadith-cards-list" id="hadith-cards-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== AZKAR SECTION ===== -->
+    <section id="section-azkar" class="page-section">
+      <div class="section-header">
+        <h1>📿 الأذكار والأدعية</h1>
+        <p class="subtitle">حصّن يومك بالذكر والدعاء</p>
+        <div class="decorative-line"></div>
+      </div>
+      <div class="azkar-tabs-wrapper">
+        <div class="azkar-tabs" id="azkar-tabs">
+          <button class="azkar-tab active" data-category="morning">🌅 أذكار الصباح</button>
+          <button class="azkar-tab" data-category="evening">🌇 أذكار المساء</button>
+          <button class="azkar-tab" data-category="sleep">🌙 أذكار النوم</button>
+          <button class="azkar-tab" data-category="wakeup">☀️ أذكار الاستيقاظ</button>
+          <button class="azkar-tab" data-category="prayer_duas">🕌 أدعية الصلاة</button>
+          <button class="azkar-tab" data-category="quran_duas">📖 أدعية قرآنية</button>
+          <button class="azkar-tab" data-category="distress">😢 الكرب والهم</button>
+          <button class="azkar-tab" data-category="forgiveness">🤲 الاستغفار والتوبة</button>
+          <button class="azkar-tab" data-category="travel">✈️ أدعية السفر</button>
+          <button class="azkar-tab" data-category="food">🍽️ أدعية الطعام</button>
+          <button class="azkar-tab" data-category="mosque">🕌 دخول المسجد</button>
+          <button class="azkar-tab" data-category="sick">🏥 المريض والعافية</button>
+          <button class="azkar-tab" data-category="weather">🌧️ الطقس والمطر</button>
+          <button class="azkar-tab" data-category="protection">🛡️ التحصين والرقية</button>
+          <button class="azkar-tab" data-category="parents">👨‍👩‍👦 الوالدين والأهل</button>
+          <button class="azkar-tab" data-category="general">⭐ أدعية متنوعة</button>
+        </div>
+      </div>
+      <div class="azkar-list" id="azkar-list"></div>
+    </section>
+
+    <!-- ===== PRAYER TIMES SECTION ===== -->
+    <section id="section-prayer" class="page-section">
+      <div class="section-header">
+        <h1>🕐 مواقيت الصلاة</h1>
+        <p class="subtitle">لا تفوّت صلاتك أبداً</p>
+        <div class="decorative-line"></div>
+      </div>
+      <div class="prayer-location-bar">
+        <div class="location-info">
+          <span class="location-icon">📍</span>
+          <span id="prayer-location">جارٍ تحديد الموقع...</span>
+        </div>
+      </div>
+      <div class="next-prayer-banner" id="next-prayer-banner">
+        <div class="label">الصلاة القادمة</div>
+        <div class="prayer-name" id="next-prayer-name">...</div>
+        <div class="countdown" id="next-prayer-countdown">--:--:--</div>
+      </div>
+      <div class="prayer-cards-grid" id="prayer-cards"></div>
+    </section>
+
+    <!-- ===== TASBIH SECTION ===== -->
+    <section id="section-tasbih" class="page-section">
+      <div class="section-header">
+        <h1>📿 المسبحة الإلكترونية</h1>
+        <p class="subtitle">سبّح واذكر الله في كل وقت</p>
+        <div class="decorative-line"></div>
+      </div>
+      <div class="tasbih-container">
+        <div class="tasbih-phrase-select" id="tasbih-phrases">
+          <button class="tasbih-phrase-btn active" data-phrase="سبحان الله">سبحان الله</button>
+          <button class="tasbih-phrase-btn" data-phrase="الحمد لله">الحمد لله</button>
+          <button class="tasbih-phrase-btn" data-phrase="الله أكبر">الله أكبر</button>
+          <button class="tasbih-phrase-btn" data-phrase="لا إله إلا الله">لا إله إلا الله</button>
+          <button class="tasbih-phrase-btn" data-phrase="أستغفر الله">أستغفر الله</button>
+          <button class="tasbih-phrase-btn" data-phrase="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</button>
+        </div>
+        <div class="tasbih-current-phrase" id="tasbih-current-phrase">سبحان الله</div>
+        <div class="tasbih-display">
+          <div class="tasbih-counter-circle" id="tasbih-btn">
+            <span class="tasbih-count-number" id="tasbih-count">0</span>
+            <span class="tasbih-count-label">اضغط للتسبيح</span>
+          </div>
+        </div>
+        <div class="tasbih-actions">
+          <button class="tasbih-reset-btn" id="tasbih-reset">🔄 إعادة تعيين</button>
+        </div>
+        <div class="tasbih-target-info" id="tasbih-target">الهدف: 33 تسبيحة</div>
+      </div>
+    </section>
+
+    <!-- ===== NAMES OF ALLAH SECTION ===== -->
+    <section id="section-names" class="page-section">
+      <div class="section-header">
+        <h1>✨ أسماء الله الحسنى</h1>
+        <p class="subtitle">ولله الأسماء الحسنى فادعوه بها</p>
+        <div class="decorative-line"></div>
+      </div>
+      <div class="names-search-bar">
+        <input type="text" id="names-search" placeholder="🔍 ابحث في أسماء الله الحسنى...">
+      </div>
+      <div class="names-grid" id="names-grid"></div>
+    </section>
+
+    <!-- ===== QIBLA SECTION ===== -->
+    <section id="section-qibla" class="page-section">
+      <div class="section-header">
+        <h1>🧭 اتجاه القبلة</h1>
+        <p class="subtitle">حدد اتجاه الكعبة المشرفة من موقعك</p>
+        <div class="decorative-line"></div>
+      </div>
+      <div class="qibla-container">
+        <div class="qibla-compass">
+          <div class="compass-ring">
+            <div class="compass-directions">
+              <span class="compass-direction north">شمال</span>
+              <span class="compass-direction south">جنوب</span>
+              <span class="compass-direction east">شرق</span>
+              <span class="compass-direction west">غرب</span>
+            </div>
+            <div class="qibla-needle" id="qibla-needle"></div>
+            <div class="compass-center-dot"></div>
+          </div>
+        </div>
+        <div class="qibla-degree-info">
+          اتجاه القبلة: <span class="degree-value" id="qibla-degree">--°</span>
+        </div>
+        <p class="qibla-status" id="qibla-status">جارٍ تحديد الموقع...</p>
+      </div>
+    </section>
+
+    <!-- ===== CALENDAR SECTION ===== -->
+    <section id="section-calendar" class="page-section">
+      <div class="section-header">
+        <h1>📅 التقويم الهجري</h1>
+        <p class="subtitle">تعرف على التاريخ الهجري والمناسبات الإسلامية</p>
+        <div class="decorative-line"></div>
+      </div>
+      <div class="calendar-display">
+        <div class="calendar-main-date">
+          <div class="calendar-hijri-date" id="calendar-hijri">...</div>
+          <div class="calendar-gregorian-date" id="calendar-gregorian">...</div>
+          <div class="calendar-day-name" id="calendar-day-name">...</div>
+        </div>
+
+        <div class="full-calendar-wrapper">
+          <div class="calendar-controls">
+            <button id="prev-month-btn" class="calendar-btn" aria-label="الشهر السابق">❯</button>
+            <h3 id="calendar-month-title">...</h3>
+            <button id="next-month-btn" class="calendar-btn" aria-label="الشهر التالي">❮</button>
+          </div>
+          <div class="calendar-grid">
+            <div class="calendar-weekdays">
+              <span>الأحد</span><span>الإثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span>
+            </div>
+            <div class="calendar-days" id="calendar-days-grid">
+              <!-- populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="events-section">
+          <h2>📌 مناسبات إسلامية مهمة</h2>
+          <div class="events-list" id="events-list"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <p class="footer-dua">اللهم اجعل هذا العمل خالصاً لوجهك الكريم</p>
+    <p>🕌 نور الإسلام — موقع إسلامي شامل</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
