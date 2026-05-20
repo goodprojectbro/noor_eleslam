@@ -1042,10 +1042,17 @@ function renderCalendarGrid(days) {
 
   days.forEach(day => {
     const isToday = day.gregorian.date === currentGDate;
+    
+    const hMonthAr = day.hijri.month.ar;
+    const hDayStrNoZero = `${parseInt(day.hijri.day)} ${hMonthAr}`;
+    const event = ISLAMIC_EVENTS.find(e => e.date === hDayStrNoZero || e.date === `${day.hijri.day} ${hMonthAr}`);
+    const eventHtml = event ? `<div class="cal-event-badge" title="${event.name}"><span class="event-icon">${event.icon}</span><span class="event-name">${event.name}</span></div>` : '';
+
     grid.innerHTML += `
-      <div class="calendar-day-cell ${isToday ? 'today' : ''}">
+      <div class="calendar-day-cell ${isToday ? 'today' : ''} ${event ? 'has-event' : ''}">
         <span class="h-day">${day.hijri.day}</span>
         <span class="g-day">${day.gregorian.day}</span>
+        ${eventHtml}
       </div>`;
   });
 }

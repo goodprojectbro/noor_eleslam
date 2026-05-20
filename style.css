@@ -1842,3 +1842,37 @@ main {
 .calendar-day-cell.today .g-day {
   color: rgba(13, 122, 95, 0.8);
 }
+
+/* Event Badges in Calendar */
+.cal-event-badge {
+  margin-top: 3px;
+  background: rgba(212, 175, 55, 0.15); /* light gold */
+  color: var(--color-gold);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  font-size: 0.65rem;
+  border-radius: 4px;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 90%;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-event-badge .event-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 600px) {
+  .cal-event-badge .event-name {
+    display: none; /* Hide text on small screens, show icon only */
+  }
+}
+
+.events-section {
+  display: none; /* Hide the old separate list since it's now inside the grid */
+}
