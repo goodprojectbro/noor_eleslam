@@ -1740,8 +1740,9 @@ main {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
-  margin-bottom: 2rem;
+  margin: 0 auto 2rem auto;
   box-shadow: var(--shadow-sm);
+  max-width: 800px;
 }
 
 .calendar-controls {
@@ -1788,24 +1789,25 @@ main {
   text-align: center;
   font-weight: bold;
   color: var(--text-secondary);
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
 }
 
 .calendar-days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
+  gap: 6px;
 }
 
 .calendar-day-cell {
-  aspect-ratio: 1;
+  min-height: 85px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding: 8px 4px;
   border-radius: var(--radius-md);
-  border: 1px solid transparent;
+  border: 1px solid var(--border-subtle);
   background: var(--bg-body);
   transition: var(--transition-fast);
   position: relative;
@@ -1815,51 +1817,58 @@ main {
   background: var(--color-gold-dim);
   border-color: var(--border-gold);
   cursor: pointer;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 
 .calendar-day-cell.empty {
   background: transparent;
+  border-color: transparent;
 }
 
 .calendar-day-cell.today {
-  background: var(--color-gold);
-  color: var(--color-emerald);
+  background: var(--color-gold-dim);
+  border: 2px solid var(--color-gold);
+}
+
+.calendar-day-cell.today .h-day {
+  color: var(--color-gold);
   font-weight: bold;
 }
 
 .calendar-day-cell .h-day {
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   line-height: 1;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 .calendar-day-cell .g-day {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   font-family: var(--font-ui);
 }
 
-.calendar-day-cell.today .g-day {
-  color: rgba(13, 122, 95, 0.8);
-}
-
 /* Event Badges in Calendar */
 .cal-event-badge {
-  margin-top: 3px;
-  background: rgba(212, 175, 55, 0.15); /* light gold */
-  color: var(--color-gold);
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  margin-top: auto;
+  background: var(--color-gold);
+  color: var(--bg-dark);
   font-size: 0.65rem;
-  border-radius: 4px;
-  padding: 2px 4px;
+  font-weight: bold;
+  border-radius: 12px;
+  padding: 3px 8px;
   display: flex;
   align-items: center;
-  gap: 3px;
-  width: 90%;
+  gap: 4px;
+  width: auto;
+  max-width: 95%;
   justify-content: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
 .cal-event-badge .event-name {
