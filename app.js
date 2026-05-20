@@ -616,20 +616,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setDailyMessage();
   loadPrayerTimes();
 
-  // Lazy Loading Features
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.feature-card').forEach(card => {
-    card.classList.add('lazy-fade');
-    observer.observe(card);
-  });
 });
 
 // Share Functionality
